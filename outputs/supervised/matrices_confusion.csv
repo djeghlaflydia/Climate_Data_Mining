@@ -1,0 +1,217 @@
+methode,modele,ensemble,classe_reelle,predit_Froid,predit_Modere,predit_Chaud
+Aucun (reference),kNN,apprentissage,Froid,9899,639,0
+Aucun (reference),kNN,apprentissage,Modere,489,24697,821
+Aucun (reference),kNN,apprentissage,Chaud,0,481,22974
+Aucun (reference),kNN,validation,Froid,7838,3799,0
+Aucun (reference),kNN,validation,Modere,1154,24862,2330
+Aucun (reference),kNN,validation,Chaud,0,3130,21975
+Aucun (reference),kNN,test,Froid,19822,7486,0
+Aucun (reference),kNN,test,Modere,8460,62009,5163
+Aucun (reference),kNN,test,Chaud,0,10230,65822
+Aucun (reference),SVM,apprentissage,Froid,9450,1088,0
+Aucun (reference),SVM,apprentissage,Modere,900,24076,1031
+Aucun (reference),SVM,apprentissage,Chaud,0,1039,22416
+Aucun (reference),SVM,validation,Froid,6901,4736,0
+Aucun (reference),SVM,validation,Modere,718,26237,1391
+Aucun (reference),SVM,validation,Chaud,0,1978,23127
+Aucun (reference),SVM,test,Froid,20011,7297,0
+Aucun (reference),SVM,test,Modere,4697,69016,1919
+Aucun (reference),SVM,test,Chaud,0,19331,56721
+Aucun (reference),Random Forest,apprentissage,Froid,10131,407,0
+Aucun (reference),Random Forest,apprentissage,Modere,236,25389,382
+Aucun (reference),Random Forest,apprentissage,Chaud,0,284,23171
+Aucun (reference),Random Forest,validation,Froid,8345,3292,0
+Aucun (reference),Random Forest,validation,Modere,598,26359,1389
+Aucun (reference),Random Forest,validation,Chaud,0,1460,23645
+Aucun (reference),Random Forest,test,Froid,23167,4141,0
+Aucun (reference),Random Forest,test,Modere,6265,66675,2692
+Aucun (reference),Random Forest,test,Chaud,0,7667,68385
+Random Undersampling,kNN,apprentissage,Froid,10303,235,0
+Random Undersampling,kNN,apprentissage,Modere,1796,22752,1459
+Random Undersampling,kNN,apprentissage,Chaud,0,603,22852
+Random Undersampling,kNN,validation,Froid,9246,2391,0
+Random Undersampling,kNN,validation,Modere,2166,22990,3190
+Random Undersampling,kNN,validation,Chaud,0,2667,22438
+Random Undersampling,kNN,test,Froid,22163,5143,2
+Random Undersampling,kNN,test,Modere,13495,56027,6110
+Random Undersampling,kNN,test,Chaud,50,8811,67191
+Random Undersampling,SVM,apprentissage,Froid,10058,480,0
+Random Undersampling,SVM,apprentissage,Modere,2247,22575,1185
+Random Undersampling,SVM,apprentissage,Chaud,0,1084,22371
+Random Undersampling,SVM,validation,Froid,8150,3487,0
+Random Undersampling,SVM,validation,Modere,985,25489,1872
+Random Undersampling,SVM,validation,Chaud,0,1844,23261
+Random Undersampling,SVM,test,Froid,21265,6043,0
+Random Undersampling,SVM,test,Modere,6341,67222,2069
+Random Undersampling,SVM,test,Chaud,0,13595,62457
+Random Undersampling,Random Forest,apprentissage,Froid,10413,125,0
+Random Undersampling,Random Forest,apprentissage,Modere,1289,23814,904
+Random Undersampling,Random Forest,apprentissage,Chaud,0,683,22772
+Random Undersampling,Random Forest,validation,Froid,9641,1996,0
+Random Undersampling,Random Forest,validation,Modere,1212,25338,1796
+Random Undersampling,Random Forest,validation,Chaud,0,1400,23705
+Random Undersampling,Random Forest,test,Froid,24766,2542,0
+Random Undersampling,Random Forest,test,Modere,8753,63747,3132
+Random Undersampling,Random Forest,test,Chaud,0,7356,68696
+Tomek Links,kNN,apprentissage,Froid,9933,605,0
+Tomek Links,kNN,apprentissage,Modere,544,24624,839
+Tomek Links,kNN,apprentissage,Chaud,0,509,22946
+Tomek Links,kNN,validation,Froid,7884,3753,0
+Tomek Links,kNN,validation,Modere,1182,24798,2366
+Tomek Links,kNN,validation,Chaud,0,3115,21990
+Tomek Links,kNN,test,Froid,19894,7414,0
+Tomek Links,kNN,test,Modere,8587,61833,5212
+Tomek Links,kNN,test,Chaud,0,10096,65956
+Tomek Links,SVM,apprentissage,Froid,9499,1039,0
+Tomek Links,SVM,apprentissage,Modere,965,24004,1038
+Tomek Links,SVM,apprentissage,Chaud,0,1028,22427
+Tomek Links,SVM,validation,Froid,7000,4637,0
+Tomek Links,SVM,validation,Modere,708,26214,1424
+Tomek Links,SVM,validation,Chaud,0,1980,23125
+Tomek Links,SVM,test,Froid,20114,7194,0
+Tomek Links,SVM,test,Modere,4581,69169,1882
+Tomek Links,SVM,test,Chaud,0,19341,56711
+Tomek Links,Random Forest,apprentissage,Froid,10197,341,0
+Tomek Links,Random Forest,apprentissage,Modere,313,25272,422
+Tomek Links,Random Forest,apprentissage,Chaud,0,337,23118
+Tomek Links,Random Forest,validation,Froid,8565,3072,0
+Tomek Links,Random Forest,validation,Modere,591,26436,1319
+Tomek Links,Random Forest,validation,Chaud,0,1499,23606
+Tomek Links,Random Forest,test,Froid,23321,3987,0
+Tomek Links,Random Forest,test,Modere,6696,66223,2713
+Tomek Links,Random Forest,test,Chaud,0,7849,68203
+Random Oversampling,kNN,apprentissage,Froid,10392,146,0
+Random Oversampling,kNN,apprentissage,Modere,1124,23980,903
+Random Oversampling,kNN,apprentissage,Chaud,0,424,23031
+Random Oversampling,kNN,validation,Froid,8843,2794,0
+Random Oversampling,kNN,validation,Modere,2334,23528,2484
+Random Oversampling,kNN,validation,Chaud,0,2963,22142
+Random Oversampling,kNN,test,Froid,21587,5721,0
+Random Oversampling,kNN,test,Modere,12353,57884,5395
+Random Oversampling,kNN,test,Chaud,48,9717,66287
+Random Oversampling,SVM,apprentissage,Froid,10099,439,0
+Random Oversampling,SVM,apprentissage,Modere,1931,22960,1116
+Random Oversampling,SVM,apprentissage,Chaud,0,944,22511
+Random Oversampling,SVM,validation,Froid,7472,4165,0
+Random Oversampling,SVM,validation,Modere,839,25945,1562
+Random Oversampling,SVM,validation,Chaud,0,1814,23291
+Random Oversampling,SVM,test,Froid,21542,5766,0
+Random Oversampling,SVM,test,Modere,5778,67705,2149
+Random Oversampling,SVM,test,Chaud,0,17795,58257
+Random Oversampling,Random Forest,apprentissage,Froid,10467,71,0
+Random Oversampling,Random Forest,apprentissage,Modere,456,25147,404
+Random Oversampling,Random Forest,apprentissage,Chaud,0,254,23201
+Random Oversampling,Random Forest,validation,Froid,8858,2779,0
+Random Oversampling,Random Forest,validation,Modere,853,26128,1365
+Random Oversampling,Random Forest,validation,Chaud,0,1319,23786
+Random Oversampling,Random Forest,test,Froid,23929,3379,0
+Random Oversampling,Random Forest,test,Modere,7435,65341,2856
+Random Oversampling,Random Forest,test,Chaud,0,7490,68562
+SMOTE,kNN,apprentissage,Froid,10392,146,0
+SMOTE,kNN,apprentissage,Modere,1161,23917,929
+SMOTE,kNN,apprentissage,Chaud,0,426,23029
+SMOTE,kNN,validation,Froid,8893,2744,0
+SMOTE,kNN,validation,Modere,2324,23462,2560
+SMOTE,kNN,validation,Chaud,0,2904,22201
+SMOTE,kNN,test,Froid,21617,5691,0
+SMOTE,kNN,test,Modere,12566,57509,5557
+SMOTE,kNN,test,Chaud,10,9708,66334
+SMOTE,SVM,apprentissage,Froid,10098,440,0
+SMOTE,SVM,apprentissage,Modere,1912,22973,1122
+SMOTE,SVM,apprentissage,Chaud,0,921,22534
+SMOTE,SVM,validation,Froid,7389,4248,0
+SMOTE,SVM,validation,Modere,802,25993,1551
+SMOTE,SVM,validation,Chaud,0,1829,23276
+SMOTE,SVM,test,Froid,21012,6296,0
+SMOTE,SVM,test,Modere,5106,68474,2052
+SMOTE,SVM,test,Chaud,0,17862,58190
+SMOTE,Random Forest,apprentissage,Froid,10419,119,0
+SMOTE,Random Forest,apprentissage,Modere,453,25139,415
+SMOTE,Random Forest,apprentissage,Chaud,0,264,23191
+SMOTE,Random Forest,validation,Froid,8970,2667,0
+SMOTE,Random Forest,validation,Modere,890,25986,1470
+SMOTE,Random Forest,validation,Chaud,0,1349,23756
+SMOTE,Random Forest,test,Froid,23967,3341,0
+SMOTE,Random Forest,test,Modere,7732,65003,2897
+SMOTE,Random Forest,test,Chaud,0,7427,68625
+ADASYN,kNN,apprentissage,Froid,10538,0,0
+ADASYN,kNN,apprentissage,Modere,2037,22507,1463
+ADASYN,kNN,apprentissage,Chaud,0,63,23392
+ADASYN,kNN,validation,Froid,9356,2280,1
+ADASYN,kNN,validation,Modere,3382,21737,3227
+ADASYN,kNN,validation,Chaud,0,2566,22539
+ADASYN,kNN,test,Froid,22557,4751,0
+ADASYN,kNN,test,Modere,15405,53520,6707
+ADASYN,kNN,test,Chaud,36,8612,67404
+ADASYN,SVM,apprentissage,Froid,10440,98,0
+ADASYN,SVM,apprentissage,Modere,3268,21123,1616
+ADASYN,SVM,apprentissage,Chaud,0,467,22988
+ADASYN,SVM,validation,Froid,7722,3915,0
+ADASYN,SVM,validation,Modere,1086,25356,1904
+ADASYN,SVM,validation,Chaud,0,1226,23879
+ADASYN,SVM,test,Froid,21302,6006,0
+ADASYN,SVM,test,Modere,6102,67181,2349
+ADASYN,SVM,test,Chaud,4,18075,57973
+ADASYN,Random Forest,apprentissage,Froid,10526,12,0
+ADASYN,Random Forest,apprentissage,Modere,701,24784,522
+ADASYN,Random Forest,apprentissage,Chaud,0,73,23382
+ADASYN,Random Forest,validation,Froid,9448,2189,0
+ADASYN,Random Forest,validation,Modere,1275,25577,1494
+ADASYN,Random Forest,validation,Chaud,0,1197,23908
+ADASYN,Random Forest,test,Froid,24375,2933,0
+ADASYN,Random Forest,test,Modere,9138,63326,3168
+ADASYN,Random Forest,test,Chaud,0,6800,69252
+SMOTE + Tomek Links,kNN,apprentissage,Froid,10391,147,0
+SMOTE + Tomek Links,kNN,apprentissage,Modere,1166,23900,941
+SMOTE + Tomek Links,kNN,apprentissage,Chaud,0,439,23016
+SMOTE + Tomek Links,kNN,validation,Froid,8893,2744,0
+SMOTE + Tomek Links,kNN,validation,Modere,2321,23446,2579
+SMOTE + Tomek Links,kNN,validation,Chaud,0,2885,22220
+SMOTE + Tomek Links,kNN,test,Froid,21619,5689,0
+SMOTE + Tomek Links,kNN,test,Modere,12567,57486,5579
+SMOTE + Tomek Links,kNN,test,Chaud,6,9577,66469
+SMOTE + Tomek Links,SVM,apprentissage,Froid,10102,436,0
+SMOTE + Tomek Links,SVM,apprentissage,Modere,1915,22962,1130
+SMOTE + Tomek Links,SVM,apprentissage,Chaud,0,915,22540
+SMOTE + Tomek Links,SVM,validation,Froid,7395,4242,0
+SMOTE + Tomek Links,SVM,validation,Modere,806,25962,1578
+SMOTE + Tomek Links,SVM,validation,Chaud,0,1815,23290
+SMOTE + Tomek Links,SVM,test,Froid,21029,6279,0
+SMOTE + Tomek Links,SVM,test,Modere,5127,68480,2025
+SMOTE + Tomek Links,SVM,test,Chaud,0,17625,58427
+SMOTE + Tomek Links,Random Forest,apprentissage,Froid,10417,121,0
+SMOTE + Tomek Links,Random Forest,apprentissage,Modere,464,25101,442
+SMOTE + Tomek Links,Random Forest,apprentissage,Chaud,0,295,23160
+SMOTE + Tomek Links,Random Forest,validation,Froid,8987,2650,0
+SMOTE + Tomek Links,Random Forest,validation,Modere,808,26104,1434
+SMOTE + Tomek Links,Random Forest,validation,Chaud,0,1434,23671
+SMOTE + Tomek Links,Random Forest,test,Froid,23898,3410,0
+SMOTE + Tomek Links,Random Forest,test,Modere,7502,65251,2879
+SMOTE + Tomek Links,Random Forest,test,Chaud,0,7582,68470
+SMOTE + Random Undersampling,kNN,apprentissage,Froid,10401,137,0
+SMOTE + Random Undersampling,kNN,apprentissage,Modere,1235,23788,984
+SMOTE + Random Undersampling,kNN,apprentissage,Chaud,0,424,23031
+SMOTE + Random Undersampling,kNN,validation,Froid,8968,2669,0
+SMOTE + Random Undersampling,kNN,validation,Modere,2326,23399,2621
+SMOTE + Random Undersampling,kNN,validation,Chaud,0,2932,22173
+SMOTE + Random Undersampling,kNN,test,Froid,21739,5569,0
+SMOTE + Random Undersampling,kNN,test,Modere,12795,57180,5657
+SMOTE + Random Undersampling,kNN,test,Chaud,17,9515,66520
+SMOTE + Random Undersampling,SVM,apprentissage,Froid,10093,445,0
+SMOTE + Random Undersampling,SVM,apprentissage,Modere,1946,22944,1117
+SMOTE + Random Undersampling,SVM,apprentissage,Chaud,0,952,22503
+SMOTE + Random Undersampling,SVM,validation,Froid,7506,4131,0
+SMOTE + Random Undersampling,SVM,validation,Modere,827,25941,1578
+SMOTE + Random Undersampling,SVM,validation,Chaud,0,1902,23203
+SMOTE + Random Undersampling,SVM,test,Froid,20977,6331,0
+SMOTE + Random Undersampling,SVM,test,Modere,5133,68347,2152
+SMOTE + Random Undersampling,SVM,test,Chaud,0,17672,58380
+SMOTE + Random Undersampling,Random Forest,apprentissage,Froid,10423,115,0
+SMOTE + Random Undersampling,Random Forest,apprentissage,Modere,531,24996,480
+SMOTE + Random Undersampling,Random Forest,apprentissage,Chaud,0,257,23198
+SMOTE + Random Undersampling,Random Forest,validation,Froid,9046,2591,0
+SMOTE + Random Undersampling,Random Forest,validation,Modere,862,26024,1460
+SMOTE + Random Undersampling,Random Forest,validation,Chaud,0,1380,23725
+SMOTE + Random Undersampling,Random Forest,test,Froid,24193,3115,0
+SMOTE + Random Undersampling,Random Forest,test,Modere,7995,64796,2841
+SMOTE + Random Undersampling,Random Forest,test,Chaud,0,7484,68568

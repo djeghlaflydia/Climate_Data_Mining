@@ -1,0 +1,7 @@
+modele,choix,methode,val_f1_macro,val_rappel_Froid,test_accuracy,test_f1_macro,test_mcc,test_precision_Froid,test_rappel_Froid,test_f1_Froid
+kNN,reference,Aucun (reference),0.8254,0.6735,0.8249,0.8022,0.718,0.7009,0.7259,0.7131
+kNN,meilleure (validation),Random Undersampling,0.8341,0.7945,0.8122,0.7909,0.7041,0.6207,0.8116,0.7034
+SVM,reference,Aucun (reference),0.835,0.593,0.8143,0.8059,0.7105,0.8099,0.7328,0.7694
+SVM,meilleure (validation),Random Undersampling,0.8575,0.7004,0.8433,0.8301,0.7515,0.7703,0.7787,0.7745
+Random Forest,reference,Aucun (reference),0.8803,0.7171,0.884,0.8705,0.8139,0.7871,0.8484,0.8166
+Random Forest,meilleure (validation),ADASYN,0.8948,0.8119,0.8769,0.8621,0.8049,0.7273,0.8926,0.8015

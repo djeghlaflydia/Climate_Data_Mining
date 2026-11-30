@@ -1,0 +1,25 @@
+methode,modele,apprentissage,validation,test,ecart_apprentissage_validation
+Aucun (reference),kNN,0.9572,0.8254,0.8022,0.1318
+Aucun (reference),SVM,0.9277,0.835,0.8059,0.0927
+Aucun (reference),Random Forest,0.9766,0.8803,0.8705,0.0964
+Random Undersampling,kNN,0.9282,0.8341,0.7909,0.0941
+Random Undersampling,SVM,0.9109,0.8575,0.8301,0.0535
+Random Undersampling,Random Forest,0.9478,0.894,0.8658,0.0538
+Tomek Links,kNN,0.9562,0.8257,0.8024,0.1304
+Tomek Links,SVM,0.9275,0.8374,0.8078,0.0901
+Tomek Links,Random Forest,0.9752,0.8861,0.8678,0.0891
+Random Oversampling,kNN,0.9543,0.8274,0.793,0.1269
+Random Oversampling,SVM,0.9211,0.8475,0.818,0.0736
+Random Oversampling,Random Forest,0.9795,0.8895,0.8687,0.0899
+SMOTE,kNN,0.9532,0.8285,0.7914,0.1247
+SMOTE,SVM,0.9217,0.846,0.8181,0.0756
+SMOTE,Random Forest,0.9782,0.8898,0.867,0.0884
+ADASYN,kNN,0.9356,0.8151,0.7799,0.1206
+ADASYN,SVM,0.9012,0.8519,0.8113,0.0493
+ADASYN,Random Forest,0.9763,0.8948,0.8621,0.0815
+SMOTE + Tomek Links,kNN,0.9527,0.8285,0.7918,0.1242
+SMOTE + Tomek Links,SVM,0.9217,0.8459,0.8193,0.0757
+SMOTE + Tomek Links,Random Forest,0.9771,0.8912,0.8675,0.086
+SMOTE + Random Undersampling,kNN,0.9511,0.829,0.7912,0.1221
+SMOTE + Random Undersampling,SVM,0.9205,0.8474,0.818,0.0732
+SMOTE + Random Undersampling,Random Forest,0.9758,0.8918,0.8671,0.084

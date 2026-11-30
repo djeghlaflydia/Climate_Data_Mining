@@ -1,0 +1,9 @@
+methode,Froid,Modere,Chaud,total,ratio_max_min,temps_reechantillonnage_s
+Aucun (reference),10538,26007,23455,60000,2.468,0.0
+Random Undersampling,10538,10538,10538,31614,1.0,0.0
+Tomek Links,10538,25595,23229,59362,2.429,2.3
+Random Oversampling,26007,26007,26007,78021,1.0,0.0
+SMOTE,26007,26007,26007,78021,1.0,1.3
+ADASYN,25946,26007,26186,78139,1.009,4.2
+SMOTE + Tomek Links,25946,25742,25803,77491,1.008,3.8
+SMOTE + Random Undersampling,23455,23455,23455,70365,1.0,0.3
