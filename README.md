@@ -39,8 +39,7 @@ Climate_Data_Mining/
 │   ├── 04_supervised_month_ahead_forecast.ipynb
 │   └── 05_unsupervised_climate_zones.ipynb
 ├── src/climate_utils.py             # Fonctions communes pour réduire la répétition du code
-├── src/train_supervised.py          # Étape 04 : déséquilibre des classes × kNN, SVM, RF
-└── outputs/supervised/              # Tableaux et figures produits par train_supervised.py
+└── outputs/supervised/              # Tableaux et figures produits par train_supervised
 ```
 
 ## Les notebooks et ce qu'ils apprennent
@@ -51,13 +50,11 @@ Climate_Data_Mining/
 - **04 — Apprentissage supervisé :** Prévision de référence de la température régionale du mois suivant en utilisant des décalages temporels, comparaison de la persistance saisonnière, Ridge et forêt aléatoire. La division est temporelle, pas aléatoire, avec un écart d'un mois illustratif pour réduire les risques de fuite.
 - **05 — Apprentissage non supervisé :** Regroupement des cellules selon leur empreinte climatique mensuelle, normalisation des caractéristiques et ACP pour la visualisation, comparaison de plusieurs nombres de clusters. Les résultats sont exploratoires et ne constituent pas une classification officielle des zones climatiques.
 
-## Étape 04 — Déséquilibre des classes et modèles supervisés (`src/train_supervised.py`)
+## Étape 04 — Déséquilibre des classes et modèles supervisés 
 
 Cette étape est un script Python séparé des notebooks. Il lit les fichiers exportés par le notebook 03 (`data/supervised/`) et écrit dans `outputs/supervised/`. Depuis la racine du projet :
 
-```bash
-python src/train_supervised.py
-```
+
 
 - **Vérification du dataset :** le script contrôle d'abord les features par rapport à l'énoncé, l'absence de fuite (aucune coordonnée, aucun identifiant, aucune cible parmi les features), les valeurs manquantes, les doublons, la cible au mois M+1, les trois classes equal-width et le split chronologique. Le compte rendu est dans `outputs/supervised/verification_dataset.md`.
 - **Méthodes de rééquilibrage :** aucune (référence), Random Undersampling, Tomek Links, Random Oversampling, SMOTE, ADASYN, et deux combinaisons (SMOTE + Tomek Links ; SMOTE + Random Undersampling vers l'effectif médian).
