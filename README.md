@@ -1,92 +1,83 @@
-# Projet de fouille de données climatiques — Algérie
+# Projet de fouille de données climatiques — Algérie (ERA5-Land, 2015 → 2026)
 
-Une version organisée et reproductible du projet ERA5. Applique les concepts appropriés des cours de données et d'analyse exploratoire, puis le nettoyage, le prétraitement et la réduction des données, la prévision temporelle et le regroupement climatique.
+Projet de Data Mining (USTHB, M2 SII 2026/2027). Données mensuelles ERA5-Land sur l'Algérie : analyse exploratoire, prétraitement, prédiction de la classe de température à 2 m du mois suivant (apprentissage supervisé) et regroupement des cellules de la grille (clustering).
 
-## Commencer ici
+## Installation et exécution
 
-1. Décompressez le projet et ouvrez le terminal dans le dossier `Climate_Data_Mining`.
-2. Créez un environnement Python et installez les dépendances :
+1. Ouvrir un terminal dans le dossier `Climate_Data_Mining`.
+2. Créer un environnement Python et installer les dépendances :
 
    ```bash
    python -m venv .venv
-   # Linux/macOS: source .venv/bin/activate
-   # Windows PowerShell: .venv\\Scripts\Activate.ps1
+   # Linux/macOS : source .venv/bin/activate
+   # Windows PowerShell : .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
 
-3. Lancez JupyterLab depuis le dossier du projet :
+3. Lancer `jupyter lab` depuis le dossier du projet (ou depuis `notebooks/`).
+4. Exécuter les notebooks **dans l'ordre** : 01 → 02 → 03 → 04 → 05. Chaque notebook lit les fichiers écrits par le précédent.
 
-   ```bash
-   jupyter lab
-   ```
+Les fichiers `data/raw/era5_algeria_raw.nc` (ERA5-Land) et `data/raw/dz.json` (frontière de l'Algérie) doivent être présents.
 
-4. Exécutez les notebooks dans l'ordre `01`, `02`, `03`, `04`, puis `05`. La plupart des notebooks reconstruisent les résultats à partir des données brutes, donc les fichiers `data/raw/` doivent être présents.
+**Durée.** Les notebooks 01, 02, 03 et 05 prennent quelques minutes. Le notebook 04 utilise tout le dataset et dure **plusieurs heures** (la comparaison des méthodes de rééquilibrage seule prend ≈ 2 h 20). Pour vérifier qu'il tourne en quelques minutes : `QUICK_TEST = True` dans sa cellule de configuration (résultats alors non interprétables).
 
-## Structure du projet
+## Structure
 
 ```text
 Climate_Data_Mining/
 ├── README.md
 ├── requirements.txt
-├── data/
-│   ├── raw/                         # ERA5 original et frontières de l'Algérie
-│   ├── processed/                   # Résultats reconstruits par les notebooks
-│   └── archive/as_received/         # Sorties de la version reçue, conservées pour vérification
+├── src/climate_utils.py          # fonctions communes (unités, masque, moyenne régionale, correction 2022-2024, outliers)
 ├── notebooks/
 │   ├── 01_data_inventory_and_mask.ipynb
 │   ├── 02_exploratory_data_analysis.ipynb
-│   ├── 03_cleaning_preprocessing_reduction.ipynb
-│   ├── 04_supervised_month_ahead_forecast.ipynb
-│   └── 05_unsupervised_climate_zones.ipynb
-├── src/climate_utils.py             # Fonctions communes pour réduire la répétition du code
-└── outputs/supervised/              # Tableaux et figures produits par train_supervised
+│   ├── 03_preprocessing.ipynb
+│   ├── 04_supervised_learning.ipynb
+│   └── 05_unsupervised_learning.ipynb
+├── data/
+│   ├── raw/                       # données d'origine (jamais modifiées)
+│   ├── processed/                 # grille réduite 2×2 (notebook 01)
+│   ├── supervised/                # Train / Test standardisés + paramètres (notebook 03)
+│   └── unsupervised/              # instances et affectations aux clusters (notebook 05)
+└── outputs/unsupervised/          # figures et tableaux du clustering (notebook 05)
 ```
 
-## Les notebooks et ce qu'ils apprennent
+## Contenu des notebooks
 
-- **01 — Inventaire des données et masque géographique :** Types de données, enregistrements et attributs, dimensions NetCDF, unités et dates, frontières de l'Algérie, masque de grille, réduction spatiale 2×2. La sortie réduite est sauvegardée sous `data/processed/era5_algeria_masked_2x2.nc`.
-- **02 — Analyse exploratoire des données :** Statistiques de tendance centrale et de dispersion, distributions et valeurs extrêmes, changement de température et saisonnalité, classification en catégories pour illustration, matrice de corrélation et carte thermique. La moyenne régionale est pondérée approximativement par `cos(latitude)` au lieu de donner à chaque cellule un poids surfacique égal.
-- **03 — Nettoyage, prétraitement et réduction :** Vérification de la qualité et valeurs manquantes, distinction entre cellules hors limites et données manquantes, conversion des unités, dérivation de la vitesse du vent, documentation des valeurs extrêmes au lieu de supprimer les phénomènes climatiques réels, agrégation spatiale, normalisation et ACP exploratoire.
-- **04 — Apprentissage supervisé :** Prévision de référence de la température régionale du mois suivant en utilisant des décalages temporels, comparaison de la persistance saisonnière, Ridge et forêt aléatoire. La division est temporelle, pas aléatoire, avec un écart d'un mois illustratif pour réduire les risques de fuite.
-- **05 — Apprentissage non supervisé :** Regroupement des cellules selon leur empreinte climatique mensuelle, normalisation des caractéristiques et ACP pour la visualisation, comparaison de plusieurs nombres de clusters. Les résultats sont exploratoires et ne constituent pas une classification officielle des zones climatiques.
+- **01 — Inventaire et masque.** Dimensions, variables, unités et dates du fichier ; masque de l'Algérie (centre de cellule strictement dans le polygone) ; réduction de la résolution par un **facteur 4** (moyenne de blocs 2 × 2, consigne de l'énoncé) → `data/processed/era5_algeria_masked_2x2_v2.nc`.
+- **02 — Analyse exploratoire (cours 03-04).** Valeurs manquantes et uniques, faible variance, statistiques de tendance centrale et de dispersion, histogrammes, boxplots, outliers (IQR et Z-score), séries temporelles, Q-Q plot 2022 / 2024, test de normalité puis matrice de corrélation (Spearman, car aucune variable n'est normale), cartes.
+- **03 — Prétraitement (cours 04-05).** Correction de l'artefact ERA5-Land (variables accumulées divisées par ≈ 2 de 2022-09 à 2024-02, documenté par l'ECMWF) ; contrôles physiques ; outliers conservés (phénomènes climatiques réels) ; instance = cellule × mois M, cible = t2m du mois M+1 ; **split chronologique** (Train : mois cibles < 2024-01, Test : ≥ 2024-01) ; sélection des features (`e` et `ro` retirées, justifications dans le notebook) ; log signé pour `slhf` et `tp` ; encodage cyclique du mois ; **3 classes equal-width** (Froid / Modéré / Chaud, bornes calculées sur le Train) ; standardisation ajustée sur le Train.
+- **04 — Apprentissage supervisé (cours 06-07).** Train découpé en Apprentissage (mois cibles < 2023) et Validation (2023) ; rééquilibrage modéré de 10 à 30 % appliqué à l'Apprentissage uniquement (méthode retenue : SMOTE + Random Undersampling 30 %) ; kNN et SVM sur sous-échantillons stratifiés répétés 5 fois (moyenne ± écart-type) ; Random Forest et AdaBoost sur tout l'Apprentissage ; hard voting, soft voting et AdaBoost (aussi codés à la main et comparés à scikit-learn) ; métriques du cours 07 (matrice de confusion, accuracy, précision, rappel, spécificité, F1, MCC). Le Test n'est utilisé qu'une fois, à la fin.
+- **05 — Clustering (cours 08-09).** Instance = cellule × année : 12 valeurs mensuelles de `t2m` et de `str` + 13 features de tendance (moyennes, amplitudes, anomalies par rapport à 2015-2021, pente de t2m) ; standardisation et ACP (95 % de variance) ; K-Means avec et sans ACP, AGNES (Ward) ; choix de k (coude, silhouette, Davies-Bouldin, Calinski-Harabasz, dendrogramme) ; métriques internes du cours 09 (WCSS, silhouette, DB, CH, Dunn) ; cartes, profils et évolution des clusters entre 2015 et 2025.
 
-## Étape 04 — Déséquilibre des classes et modèles supervisés 
+## Résultats de la dernière exécution (notebook 04, F1 macro)
 
-Cette étape est un script Python séparé des notebooks. Il lit les fichiers exportés par le notebook 03 (`data/supervised/`) et écrit dans `outputs/supervised/`. Depuis la racine du projet :
+| Modèle | Validation | Test |
+|---|---|---|
+| kNN réglé (5 sous-échantillons) | 0.866 ± 0.002 | 0.851 ± 0.002 |
+| SVM réglé (5 sous-échantillons) | 0.872 ± 0.003 | 0.857 ± 0.003 |
+| Random Forest (réglé) | 0.900 | 0.866 |
+| AdaBoost (réglé) | 0.885 | 0.868 |
+| Hard voting (kNN + SVM + RF) | 0.888 ± 0.002 | 0.862 ± 0.002 |
+| Soft voting (kNN + SVM + RF) | 0.884 ± 0.001 | 0.864 ± 0.002 |
 
+Clustering (notebook 05) : k = 2 retenu par la silhouette (nord tempéré / sud saharien) ; silhouette 0,48 (2015) et 0,38 (2025) pour K-Means sans ACP ; l'ACP conserve presque la même partition.
 
+## Méthodes utilisées en dehors des cours (et pourquoi)
 
-- **Vérification du dataset :** le script contrôle d'abord les features par rapport à l'énoncé, l'absence de fuite (aucune coordonnée, aucun identifiant, aucune cible parmi les features), les valeurs manquantes, les doublons, la cible au mois M+1, les trois classes equal-width et le split chronologique. Le compte rendu est dans `outputs/supervised/verification_dataset.md`.
-- **Méthodes de rééquilibrage :** aucune (référence), Random Undersampling, Tomek Links, Random Oversampling, SMOTE, ADASYN, et deux combinaisons (SMOTE + Tomek Links ; SMOTE + Random Undersampling vers l'effectif médian).
-- **Modèles :** kNN, SVM (noyau RBF) et Random Forest, avec des hyperparamètres fixes pour que seule la méthode de rééquilibrage change d'une expérience à l'autre.
-- **Pas de fuite de données :** le Train est découpé chronologiquement en Apprentissage (mois cibles avant 2023-01) et Validation (2023). Le rééquilibrage est appliqué uniquement à l'Apprentissage ; la Validation et le Test gardent leur distribution réelle.
-- **Échantillonnage :** un échantillon stratifié de 60 000 lignes de l'Apprentissage est utilisé pour toutes les expériences (cours 04, numerosity reduction), car le SVM à noyau n'est pas entraînable sur 515 000 lignes. Les proportions de classes sont conservées.
-- **Métriques (cours 07) :** matrice de confusion, accuracy, précision, rappel, spécificité, F1 et MCC, par classe et en moyenne macro. La méthode est choisie sur la Validation ; le Test sert à la mesure finale.
-- **Surapprentissage :** l'écart de F1 macro entre l'Apprentissage et la Validation est calculé pour chaque expérience (`ecart_surapprentissage.csv`, `fig5_surapprentissage.png`).
+- **SMOTE, ADASYN, Random Under/Oversampling** (`imbalanced-learn`) : traitement du déséquilibre des classes demandé par l'enseignante.
+- **Bayesian Optimization** (`scikit-optimize`) pour Random Forest et AdaBoost : un entraînement sur tout l'Apprentissage dure plusieurs minutes, une grille complète serait trop longue. Le choix se fait toujours sur la Validation.
+- **Calibration de Platt** (régression logistique sur les scores du SVM) : le soft voting a besoin de probabilités et `SVC` n'en donne pas directement.
+- **ARI / NMI** (notebook 05) : uniquement pour mesurer l'accord entre deux partitions ; ils ne changent ni les clusters ni le choix de k.
 
-**Résultats obtenus (échantillon de 60 000 lignes, graine 42) :**
+## Écarts avec l'énoncé à signaler dans le rapport
 
-| Modèle | Méthode | F1 macro Validation | F1 macro Test | Rappel Froid Test | Précision Froid Test |
-|---|---|---|---|---|---|
-| kNN | Aucune | 0.825 | 0.802 | 0.726 | 0.701 |
-| kNN | Random Undersampling | 0.834 | 0.791 | 0.812 | 0.621 |
-| SVM | Aucune | 0.835 | 0.806 | 0.733 | 0.810 |
-| SVM | Random Undersampling | 0.858 | 0.830 | 0.779 | 0.770 |
-| Random Forest | Aucune | 0.880 | 0.870 | 0.848 | 0.787 |
-| Random Forest | ADASYN | 0.895 | 0.862 | 0.893 | 0.727 |
+- L'énoncé cite K-Means, DBSCAN, AGNES et AutoEncoder-KMeans sur chaque année ; le notebook 05 suit la consigne du TP (2 algorithmes, 1 ou 2 années : K-Means avec / sans ACP et AGNES, années 2015 et 2025).
+- Les features supervisées suivent l'énoncé, sauf `e` (identique à `slhf`) et `ro` (quasi constante, portée par `tp`), retirées avec justification, et `wind10_speed` ajoutée (dérivée de `u10` et `v10`).
+- Le rapport doit contenir une référence de 1996, par exemple : Ester, M., Kriegel, H.-P., Sander, J., Xu, X. (1996). *A density-based algorithm for discovering clusters in large spatial databases with noise* (DBSCAN), KDD-96.
 
-Toutes les méthodes qui équilibrent les classes augmentent le rappel de la classe Froid et diminuent sa précision. Le gain net est clair pour le SVM (Validation et Test). Pour le kNN et le Random Forest, le gain observé sur la Validation ne se retrouve pas sur le Test. Tomek Links retire moins de 1 % des lignes et ne change presque rien. Les tableaux complets sont dans `outputs/supervised/resultats_complets.csv`.
+## Notes sur les données
 
-## Données et notes scientifiques
-
-- Le fichier brut est `data/raw/era5_algeria_raw.nc`, et les frontières de l'Algérie sont dans `data/raw/dz.json`.
-- Dimensions enregistrées dans la source : 141 pas de temps mensuels de janvier 2015 à septembre 2026, et 191 latitudes × 211 longitudes, avec 12 variables climatiques. Les notebooks vérifient cela lors de l'exécution et ne le supposent pas silencieusement.
-- Le masque sélectionne les cellules dont les centres sont à l'intérieur du polygone de l'Algérie selon `contains` strict ; les cellules dont les centres se trouvent sur la frontière sont exclues. Certaines cellules du bord de la grille peuvent être à l'intérieur du polygone mais sans valeurs ERA5, elles sont donc examinées séparément et ne sont pas traitées automatiquement comme des données climatiques manquantes.
-- La conversion de la température de Kelvin en Celsius et des précipitations/ruissellement de mètres en millimètres est appliquée uniquement dans la version d'analyse, et ne modifie pas le fichier brut. Les unités des flux d'énergie ne sont pas réinterprétées sans connaître les paramètres de téléchargement et la période d'agrégation dans les données source.
-- L'agrégation 2×2 pour réduire la taille de la grille est uniquement pour la visualisation ; les notebooks ne l'utilisent pas automatiquement à la place de la résolution originale pour la prévision.
-- La page du cours traitant de ChiMerge était incomplète, donc aucun algorithme ChiMerge non documenté n'a été créé. L'idée du binning apparaît à travers des catégories descriptives claires.
-- Les fichiers précédents `era5_algeria_as_received.nc` et `era5_algeria_reduced_4x4_as_received_legacy.nc` sont conservés tels qu'ils ont été reçus dans `data/archive/as_received/`, et ne sont pas des entrées des nouveaux notebooks ; leurs sorties étaient incohérentes avec ce que le code ancien enregistrait. Le fichier 4×4 archivé est conservé uniquement pour vérification ; le chemin actif et ses nouveaux fichiers sont 2×2.
-
-## Note d'évaluation
-
-La prévision ici est un exemple éducatif pour une petite série temporelle régionale, et non un système opérationnel ou une affirmation de prévisions climatiques à long terme. Aucune division aléatoire entre les mois ou les cellules de grille adjacentes n'est utilisée ; cela pourrait fuir des informations temporelles ou spatiales et donner une performance optimiste. Vérifiez également le registre de qualité de la source, les limites des données ERA5, et le type d'agrégation temporelle avant d'interpréter les valeurs comme des moyennes mensuelles ou des totaux mensuels.
+- 141 mois (janvier 2015 → septembre 2026), grille 191 × 211 points, 12 variables. Les mois 2026-08 et 2026-09 sont en version préliminaire ERA5T (`expver = 0005`).
+- Conversions appliquées dans l'analyse uniquement (le fichier brut n'est jamais modifié) : K → °C, J/m² par jour → W/m², m par jour → mm/j, Pa → hPa.
+- Aucune division aléatoire entre mois n'est utilisée pour l'évaluation : elle ferait fuiter de l'information temporelle et donnerait des scores trop optimistes.
