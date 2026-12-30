@@ -19,7 +19,6 @@ Projet de Data Mining (USTHB, M2 SII 2026/2027). Données mensuelles ERA5-Land s
 
 Les fichiers `data/raw/era5_algeria_raw.nc` (ERA5-Land) et `data/raw/dz.json` (frontière de l'Algérie) doivent être présents.
 
-**Durée.** Les notebooks 01, 02, 03 et 05 prennent quelques minutes, 06 environ 15 minutes, 07 et 08 moins d'une minute chacun. Les notebooks 06 à 08 lisent les résultats déjà enregistrés : ils ne relancent ni 04 ni 05. Le notebook 04 utilise tout le dataset et dure **plusieurs heures** (la comparaison des méthodes de rééquilibrage seule prend ≈ 2 h 20). Pour vérifier qu'il tourne en quelques minutes : `QUICK_TEST = True` dans sa cellule de configuration (résultats alors non interprétables).
 
 ## Structure
 
@@ -37,8 +36,6 @@ Climate_Data_Mining/
 │   ├── 05_unsupervised_learning.ipynb          # features + premiers essais (k = 2, 2015 et 2025)
 │   ├── 06_clustering_comparison.ipynb          # réglage et comparaison des 4 algorithmes, avec et sans ACP
 │   ├── 07_clustering_evolution.ipynb           # K-Means (k = 6) sur 2015-2025, évolution des zones
-│   ├── 08_report_figures_and_baselines.ipynb   # prédicteurs naïfs et figures du rapport
-│   └── _archive/                               # anciennes copies du notebook 05
 ├── data/
 │   ├── raw/                       # données d'origine (jamais modifiées)
 │   ├── processed/                 # grille réduite 2×2 (notebook 01)
@@ -49,7 +46,6 @@ Climate_Data_Mining/
 │   ├── clustering_comparison/     # notebook 06
 │   ├── clustering_evolution/      # notebook 07
 │   └── report_figures/            # notebook 08
-└── report/                        # rapport : report.pdf, report.tex, build_tables.py
 ```
 
 ## Contenu des notebooks
@@ -62,42 +58,4 @@ Climate_Data_Mining/
 
 - **06 — Comparaison des 4 algorithmes** (K-Means, AGNES, DBSCAN, AutoEncoder-KMeans) réglés sur 2015 et 2025, avec et sans ACP ; indices internes dans un espace commun, stabilité, cohérence spatiale et variables externes ; choix de l'algorithme.
 - **07 — Évolution 2015-2025** : K-Means refait chaque année puis zones de référence figées ; tendances, robustesse.
-- **08 — Figures du rapport** et prédicteurs naïfs ; relit les résultats enregistrés du notebook 04 sans réentraîner de modèle.
 
-## Résultats de la dernière exécution (notebook 04, F1 macro)
-
-| Modèle | Validation | Test |
-|---|---|---|
-| kNN réglé (5 sous-échantillons) | 0.866 ± 0.002 | 0.851 ± 0.002 |
-| SVM réglé (5 sous-échantillons) | 0.872 ± 0.003 | 0.857 ± 0.003 |
-| Random Forest (réglé) | 0.900 | 0.866 |
-| AdaBoost (réglé) | 0.885 | 0.868 |
-| Hard voting (kNN + SVM + RF) | 0.888 ± 0.002 | 0.862 ± 0.002 |
-| Soft voting (kNN + SVM + RF) | 0.884 ± 0.001 | 0.864 ± 0.002 |
-
-Prédicteurs naïfs (notebook 08, F1 macro Test) : persistance 0.724, classe la plus fréquente du mois 0.768, climatologie locale de la cellule 0.922.
-
-Clustering (notebooks 06 et 07) :
-
-- **Algorithme retenu : K-Means, k = 6, sans ACP** (silhouette 0,31, BSS/TSS 74 %, stabilité 0,99). DBSCAN a la meilleure silhouette (0,52), mais met près de 90 % des cellules dans un seul cluster.
-- Les 6 zones sont stables (74 % des cellules dans la même zone les 11 années), mais leur climat se réchauffe : environ +0,17 °C/an au nord, +0,10 °C/an en moyenne nationale.
-- Avec des zones figées sur 2015-2021, la zone la plus chaude passe de 26 % (2015-2019) à 31 % (2020-2025) du pays.
-- La partition k = 2 du notebook 05 n'est pas fiable d'une année à l'autre (cluster froid : 15 à 35 % des cellules) : ne pas interpréter son évolution 2015 → 2025.
-
-## Méthodes complémentaires (et pourquoi)
-
-- **SMOTE, ADASYN, Random Under/Oversampling** (`imbalanced-learn`) : traitement du déséquilibre des classes demandé par l'enseignante.
-- **Bayesian Optimization** (`scikit-optimize`) pour Random Forest et AdaBoost : un entraînement sur tout l'Apprentissage dure plusieurs minutes, une grille complète serait trop longue. Le choix se fait toujours sur la Validation.
-- **Calibration de Platt** (régression logistique sur les scores du SVM) : le soft voting a besoin de probabilités et `SVC` n'en donne pas directement.
-- **DBCV** (notebook 06) : indice fondé sur la densité, pour juger DBSCAN autrement qu'avec la silhouette.
-- **ARI / NMI** (notebooks 05 à 07) : uniquement pour mesurer l'accord entre deux partitions ; ils ne changent ni les clusters ni le choix de k.
-
-## Écarts avec l'énoncé à signaler dans le rapport
-
-- Les features supervisées suivent l'énoncé, sauf `e` (identique à `slhf`) et `ro` (quasi constante, portée par `tp`), retirées avec justification, et `wind10_speed` ajoutée (dérivée de `u10` et `v10`).
-
-## Notes sur les données
-
-- 141 mois (janvier 2015 → septembre 2026), grille 191 × 211 points, 12 variables. Les mois 2026-08 et 2026-09 sont en version préliminaire ERA5T (`expver = 0005`).
-- Conversions appliquées dans l'analyse uniquement (le fichier brut n'est jamais modifié) : K → °C, J/m² par jour → W/m², m par jour → mm/j, Pa → hPa.
-- Aucune division aléatoire entre mois n'est utilisée pour l'évaluation : elle ferait fuiter de l'information temporelle et donnerait des scores trop optimistes.
