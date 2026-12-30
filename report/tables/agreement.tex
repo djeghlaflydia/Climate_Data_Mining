@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \rotatebox{60}{K-Means} & \rotatebox{60}{K-Means (PCA)} & \rotatebox{60}{AGNES} & \rotatebox{60}{AGNES (PCA)} & \rotatebox{60}{DBSCAN} & \rotatebox{60}{DBSCAN (PCA)} & \rotatebox{60}{AE-KMeans} & \rotatebox{60}{AE-KMeans (PCA)} \\
+\midrule
+K-Means &  & 0.98 & 0.66 & 0.67 & 0.09 & 0.08 & 0.56 & 0.52 \\
+K-Means (PCA) & 0.98 &  & 0.66 & 0.68 & 0.09 & 0.08 & 0.56 & 0.53 \\
+AGNES & 0.66 & 0.65 &  & 0.69 & 0.09 & 0.08 & 0.45 & 0.46 \\
+AGNES (PCA) & 0.69 & 0.69 & 0.85 &  & 0.09 & 0.08 & 0.51 & 0.47 \\
+DBSCAN & 0.10 & 0.10 & 0.11 & 0.11 &  & 0.88 & 0.10 & 0.11 \\
+DBSCAN (PCA) & 0.10 & 0.10 & 0.11 & 0.11 & 0.87 &  & 0.09 & 0.11 \\
+AE-KMeans & 0.44 & 0.43 & 0.39 & 0.43 & 0.10 & 0.10 &  & 0.76 \\
+AE-KMeans (PCA) & 0.36 & 0.36 & 0.30 & 0.29 & 0.09 & 0.10 & 0.53 &  \\
+\bottomrule
+\end{tabular}

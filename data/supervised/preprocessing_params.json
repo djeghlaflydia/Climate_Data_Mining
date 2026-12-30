@@ -1,0 +1,287 @@
+{
+  "cree_le": "2026-12-13T20:51:49",
+  "source_file": "data/processed/era5_algeria_masked_2x2_v2.nc",
+  "interrupteurs": {
+    "USE_WIND_SPEED": true,
+    "USE_YEAR": true,
+    "MANUAL_DROP": []
+  },
+  "era5land_known_issue": {
+    "months_corrected": [
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02"
+    ],
+    "variables": [
+      "slhf",
+      "ssr",
+      "str",
+      "sshf",
+      "ro",
+      "e",
+      "tp"
+    ],
+    "factor": 2.0,
+    "factor_estimated_ssr_str": 1.9535,
+    "estimation_months": [
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11"
+    ],
+    "reference_climatology_years": [
+      2015,
+      2021
+    ]
+  },
+  "physical_clipping": "tp, ro clipped at 0",
+  "split": {
+    "rule": "target month < 2024-01 -> train ; >= 2024-01 -> test",
+    "train_rows": 580368,
+    "test_rows": 178992
+  },
+  "correlation_formula": "spearman",
+  "dropped_features": {
+    "e": "même grandeur que slhf (Pearson 1.0000, rapport constant)",
+    "ro": "quasi constante (96 % < 0.01 mm/j), information portée par tp (Spearman 0.98)"
+  },
+  "signed_log_transformed": [
+    "slhf",
+    "tp"
+  ],
+  "feature_columns": [
+    "d2m",
+    "slhf",
+    "ssr",
+    "str",
+    "sshf",
+    "u10",
+    "v10",
+    "sp",
+    "tp",
+    "wind10_speed",
+    "month_sin",
+    "month_cos",
+    "year"
+  ],
+  "metadata_columns": [
+    "time",
+    "target_time",
+    "cell",
+    "lat",
+    "lon",
+    "month",
+    "anomaly_corrected"
+  ],
+  "target": {
+    "column": "target_class",
+    "labels": {
+      "0": "Froid",
+      "1": "Modere",
+      "2": "Chaud"
+    },
+    "method": "equal-width, 3 bins, fitted on train",
+    "edges_C": [
+      0.914215087890625,
+      14.329010009765625,
+      27.743804931640625,
+      41.158599853515625
+    ],
+    "outer_bins_open": true
+  },
+  "scaler": {
+    "type": "StandardScaler (fit on train)",
+    "mean": {
+      "d2m": 1.389693,
+      "slhf": -1.369583,
+      "ssr": 167.048076,
+      "str": -117.172197,
+      "sshf": -41.392836,
+      "u10": -1.033189,
+      "v10": -0.513457,
+      "sp": 951.763016,
+      "tp": 0.119887,
+      "wind10_speed": 1.907501,
+      "month_sin": -0.0,
+      "month_cos": -0.009346,
+      "year": 2018.962617
+    },
+    "scale": {
+      "d2m": 4.822183,
+      "slhf": 0.890669,
+      "ssr": 42.558166,
+      "str": 22.555252,
+      "sshf": 21.761622,
+      "u10": 1.600479,
+      "v10": 1.04242,
+      "sp": 33.526092,
+      "tp": 0.25081,
+      "wind10_speed": 1.157899,
+      "month_sin": 0.710403,
+      "month_cos": 0.703733,
+      "year": 2.564769
+    }
+  },
+  "class_distribution_pct": {
+    "train": {
+      "Froid": 17.599,
+      "Modere": 43.369,
+      "Chaud": 39.032
+    },
+    "test": {
+      "Froid": 15.257,
+      "Modere": 42.254,
+      "Chaud": 42.489
+    }
+  },
+  "journal": [
+    {
+      "etape": "2. Incohérences 2022-2024",
+      "decision": "variables accumulées × 2.0 sur 18 mois (2022-09 → 2024-02)",
+      "variables": [
+        "slhf",
+        "ssr",
+        "str",
+        "sshf",
+        "ro",
+        "e",
+        "tp"
+      ],
+      "facteur_estime": 1.954,
+      "source": "ECMWF known issue"
+    },
+    {
+      "etape": "3. Cohérence physique",
+      "decision": "aucune suppression ; tp/ro bornés à 0",
+      "violations": {
+        "tp < 0 (précipitation négative)": 0,
+        "ro < 0 (ruissellement négatif)": 0,
+        "ssr < 0 (rayonnement solaire net négatif)": 0,
+        "d2m > t2m + 0.05 (rosée > température)": 0,
+        "sp hors [500, 1100] hPa": 0,
+        "|u10| ou |v10| > 40 m/s": 0
+      }
+    },
+    {
+      "etape": "4. Cible",
+      "decision": "t2m(M+1) de la même cellule ; dernier mois retiré",
+      "lignes_retirees": 5424
+    },
+    {
+      "etape": "5. Split",
+      "decision": "chronologique sur le mois cible (< 2024-01 → Train)",
+      "n_train": 580368,
+      "n_test": 178992
+    },
+    {
+      "etape": "6.1 Formule de corrélation",
+      "decision": "Spearman (conclusion EDA §4.1 : aucune variable normale)"
+    },
+    {
+      "etape": "6. Sélection",
+      "decision": "retirées : ['e', 'ro']",
+      "raisons": {
+        "e": "même grandeur que slhf (Pearson 1.0000, rapport constant)",
+        "ro": "quasi constante (96 % < 0.01 mm/j), information portée par tp (Spearman 0.98)"
+      },
+      "sp": "conservée (proxy altitude)"
+    },
+    {
+      "etape": "7. Asymétrie",
+      "decision": "log signé de ['slhf', 'tp']",
+      "skew_avant": {
+        "d2m": 0.25,
+        "slhf": -4.170000076293945,
+        "ssr": -0.10999999940395355,
+        "str": 0.33000001311302185,
+        "sshf": -0.38999998569488525,
+        "u10": 0.09000000357627869,
+        "v10": -0.2199999988079071,
+        "sp": -0.8399999737739563,
+        "tp": 5.949999809265137,
+        "wind10_speed": 0.7599999904632568
+      },
+      "skew_apres": {
+        "slhf": -1.47,
+        "tp": 3.39
+      }
+    },
+    {
+      "etape": "8. Feature extraction",
+      "decision": "encodage cyclique du mois ; wind10_speed conservée",
+      "features_finales": [
+        "d2m",
+        "slhf",
+        "ssr",
+        "str",
+        "sshf",
+        "u10",
+        "v10",
+        "sp",
+        "tp",
+        "wind10_speed",
+        "month_sin",
+        "month_cos",
+        "year"
+      ],
+      "year_incluse": true
+    },
+    {
+      "etape": "9. Discrétisation",
+      "decision": "equal-width, 3 classes, bornes calculées sur le Train",
+      "bornes": [
+        0.914,
+        14.329,
+        27.744,
+        41.159
+      ],
+      "largeur": 13.415
+    },
+    {
+      "etape": "10. Classes",
+      "decision": "analyse des effectifs",
+      "train": {
+        "Froid": 102139,
+        "Modere": 251697,
+        "Chaud": 226532
+      },
+      "test": {
+        "Froid": 27308,
+        "Modere": 75632,
+        "Chaud": 76052
+      },
+      "ratio_train": 2.46,
+      "ratio_test": 2.78
+    },
+    {
+      "etape": "11. Scaling",
+      "decision": "StandardScaler ajusté sur le Train"
+    }
+  ]
+}

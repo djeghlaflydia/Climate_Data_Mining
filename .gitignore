@@ -4,4 +4,16 @@ __pycache__/
 .venv/
 env/
 .DS_Store
-data/
+# données volumineuses (le fichier brut dépasse la limite de 100 Mo de GitHub)
+data/raw/*.nc
+data/processed/
+data/supervised/*.csv
+data/unsupervised/unsupervised_dataset.csv
+# supports personnels
+cours/
+# fichiers intermédiaires LaTeX
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
