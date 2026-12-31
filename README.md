@@ -9,8 +9,6 @@ Projet de Data Mining (USTHB, M2 SII 2026/2027). Données mensuelles ERA5-Land s
 
    ```bash
    python -m venv .venv
-   # Linux/macOS : source .venv/bin/activate
-   # Windows PowerShell : .venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
 
